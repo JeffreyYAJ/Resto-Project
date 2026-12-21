@@ -95,10 +95,71 @@ Concevoir, page par page, une interface mobile simple pour commander un repas au
 
 Ces pages et fonctionnalités seront définies dans des lots séparés, selon le cahier des charges et après validation de leur périmètre.
 
+## Lot additionnel proposé — opérations MVP
+
+Une fois le parcours client stabilisé, concevoir ces écrans un par un. Avant chaque prompt ci-dessous, appliquer les règles générales de ce document et demander à Stitch de reprendre le style des premiers écrans, sans les redessiner.
+
+### 9. Restaurant — commandes à traiter
+
+**Contenu attendu :** liste des commandes qui attendent l’action du restaurant. Chaque commande ouvre son détail.
+
+**Prompt Stitch :**
+
+> Crée l’écran mobile du sous-administrateur de restaurant « Commandes à traiter » pour Restaurant U. Affiche uniquement les commandes qui attendent une action du restaurant. Pour chaque commande, montre un identifiant court, l’heure si elle est disponible et le nombre d’articles. Un toucher ouvre le détail. Prévois un état vide. Interface en français, liste compacte, texte lisible et commandes faciles à toucher. N’ajoute ni chiffres de vente, ni graphiques, ni délais ou commandes fictives.
+
+### 10. Restaurant — détail d’une commande
+
+**Contenu attendu :** articles et quantités, informations utiles de la commande et actions confirmer/refuser. Le statut réel doit rester clair.
+
+**Prompt Stitch :**
+
+> Crée l’écran mobile de détail d’une commande reçue par un restaurant dans Restaurant U. Affiche l’identifiant, les articles avec leurs quantités, le total si disponible, le mode de paiement et les informations de livraison nécessaires à la préparation. Mets en évidence le statut actuel. Propose les actions « Confirmer » et « Refuser », avec une confirmation simple avant le refus. N’ajoute pas de modification de commande, de minuterie, de délai de livraison ou d’action non spécifiée.
+
+### 11. Livreur — propositions de livraison
+
+**Contenu attendu :** propositions reçues par le livreur et action d’acceptation. Ne montrer que les propositions qui lui sont effectivement destinées.
+
+**Prompt Stitch :**
+
+> Crée l’écran mobile du livreur « Propositions de livraison » dans Restaurant U. Affiche une liste simple des propositions qui lui sont destinées, avec les informations réellement disponibles pour décider et un bouton « Accepter » par proposition. Prévois un état vide indiquant qu’il n’y a pas de proposition pour le moment. N’affiche ni carte, ni distance, ni gain, ni délai s’ils ne sont pas fournis par le système. N’ajoute pas de bouton pour accepter plusieurs livraisons à la fois.
+
+### 12. Livreur — livraison en cours
+
+**Contenu attendu :** commande attribuée, informations nécessaires pour effectuer la livraison et étape de validation du code fourni par le client.
+
+**Prompt Stitch :**
+
+> Crée l’écran mobile du livreur pour une livraison qui lui est déjà attribuée dans Restaurant U. Affiche les informations utiles de la commande et le lieu de livraison, puis l’état actuel. Prévois une action pour signaler un problème et une zone pour saisir le code communiqué par le client afin de confirmer la remise. Le bouton de confirmation ne doit pas laisser croire que la livraison est terminée avant validation du code. N’ajoute ni suivi GPS, ni itinéraire, ni estimation d’arrivée.
+
+### 13. Admin principal — comptes
+
+**Contenu attendu :** liste filtrable simplement des restaurants, sous-administrateurs et livreurs ; accès à la création d’un compte et état actif/désactivé.
+
+**Prompt Stitch :**
+
+> Crée l’écran mobile de l’administrateur principal « Comptes » pour Restaurant U. Affiche une liste sobre des restaurants, sous-administrateurs et livreurs, avec leur nom, leur rôle et leur état actif ou désactivé si ces données sont disponibles. Permets de rechercher un compte et d’ouvrir sa fiche. Ajoute une seule action principale « Créer un compte ». N’inclus pas les clients, les statistiques financières, les opérations de paiement ni des actions en lot.
+
+### 14. Admin principal — création d’un compte opérationnel
+
+**Contenu attendu :** création par l’admin d’un restaurant, d’un sous-administrateur ou d’un livreur ; pas d’inscription publique.
+
+**Prompt Stitch :**
+
+> Crée un formulaire mobile de l’administrateur principal pour créer un compte opérationnel dans Restaurant U. L’administrateur choisit un seul type de compte parmi restaurant, sous-administrateur de restaurant ou livreur ; le formulaire n’affiche ensuite que les champs nécessaires à ce type de compte. Pour un sous-administrateur, permettre de choisir son restaurant. Bouton principal « Créer le compte ». N’ajoute pas d’inscription publique, de champs personnels non requis ou de fonctionnalités de paiement.
+
+### À concevoir dans un lot ultérieur
+
+- Gestion du menu quotidien et des disponibilités par le restaurant.
+- Proposition de modification d’une commande et réponse du client.
+- Paramètres et mode maintenance de l’administrateur principal.
+- Notifications, paiements mobiles, remboursements et rapports financiers.
+
 ## Ordre conseillé dans Stitch
 
 1. Générer la page Connexion et création de compte.
 2. Générer l’Accueil, puis le Menu.
 3. Générer le Panier, puis Livraison et paiement.
 4. Générer Confirmation, Mes commandes et Détail / suivi.
-5. Vérifier la cohérence visuelle et retirer tout élément ajouté qui ne figure pas dans le périmètre.
+5. Après validation du parcours client, générer les pages restaurant et livreur nécessaires au MVP.
+6. Générer ensuite les deux pages de gestion de comptes pour l’admin principal.
+7. Vérifier la cohérence visuelle et retirer tout élément ajouté qui ne figure pas dans le périmètre.
