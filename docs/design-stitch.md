@@ -95,6 +95,8 @@ Concevoir, page par page, une interface mobile simple pour commander un repas au
 
 Ces pages et fonctionnalités seront définies dans des lots séparés, selon le cahier des charges et après validation de leur périmètre.
 
+phase 2
+
 ## Lot additionnel proposé — opérations MVP
 
 Une fois le parcours client stabilisé, concevoir ces écrans un par un. Avant chaque prompt ci-dessous, appliquer les règles générales de ce document et demander à Stitch de reprendre le style des premiers écrans, sans les redessiner.
