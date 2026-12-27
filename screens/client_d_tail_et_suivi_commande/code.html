@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Commande #RU-4821 — Restaurant U</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-container": "#6e3900",
+            "on-primary": "#ffffff",
+            "on-secondary-fixed": "#370e00",
+            "inverse-surface": "#33302d",
+            "surface-bright": "#fff8f5",
+            "on-primary-fixed": "#002111",
+            "error": "#ba1a1a",
+            "secondary-container": "#fd651e",
+            "on-surface-variant": "#404942",
+            "on-tertiary-container": "#ff9e47",
+            "secondary-fixed": "#ffdbce",
+            "on-tertiary-fixed": "#2f1500",
+            "inverse-on-surface": "#f7efeb",
+            "outline-variant": "#c0c9c0",
+            "surface": "#fff8f5",
+            "on-secondary-fixed-variant": "#7f2b00",
+            "on-error": "#ffffff",
+            "secondary-fixed-dim": "#ffb599",
+            "surface-variant": "#e9e1dd",
+            "on-surface": "#1e1b19",
+            "on-secondary-container": "#571a00",
+            "primary-container": "#0f5132",
+            "primary": "#003820",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed": "#ffdcc3",
+            "secondary": "#a73a00",
+            "tertiary": "#4d2600",
+            "surface-container-highest": "#e9e1dd",
+            "background": "#fff8f5",
+            "surface-container": "#f4ece8",
+            "inverse-primary": "#95d4ac",
+            "surface-tint": "#2d6a48",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-container": "#84c39b",
+            "primary-fixed-dim": "#95d4ac",
+            "primary-fixed": "#b0f1c7",
+            "surface-container-low": "#faf2ee",
+            "surface-container-high": "#eee7e3",
+            "error-container": "#ffdad6",
+            "surface-dim": "#e0d8d5",
+            "on-error-container": "#93000a",
+            "outline": "#707971",
+            "tertiary-fixed-dim": "#ffb77d",
+            "on-background": "#1e1b19",
+            "on-primary-fixed-variant": "#0f5132",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed-variant": "#6e3900"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "headline-xl": ["Plus Jakarta Sans"],
+            "currency-display": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "600" }],
+            "headline-md": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-xl": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "currency-display": ["18px", { "lineHeight": "22px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "headline-lg": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased min-h-screen">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 w-full bg-surface-container-lowest shadow-sm">
+<div class="flex justify-between items-center w-full px-4 max-w-md mx-auto h-14">
+<div class="flex items-center gap-3 min-w-0">
+<button aria-label="Retour" class="flex items-center justify-center w-10 h-10 -ml-2 rounded-full text-on-surface hover:bg-surface-container active:scale-95 transition-transform duration-150" type="button">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="flex flex-col min-w-0">
+<h1 class="font-headline-md text-headline-md text-primary truncate">Commande #RU-4821</h1>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">Cantine Centrale</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="w-full max-w-md mx-auto px-4 py-4 space-y-4">
+<!-- 1. Statut réel en évidence -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm">
+<div class="flex items-center justify-between gap-2 mb-4">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Statut actuel</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-primary-container font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+          En livraison
+        </span>
+</div>
+<!-- Liste de progression verticale compacte -->
+<ol class="relative space-y-3 pl-1">
+<!-- Étape 1 : Validé -->
+<li class="relative flex items-center gap-3">
+<div class="relative z-10 flex items-center justify-center w-6 h-6 rounded-full bg-primary-container text-on-primary shrink-0">
+<span class="material-symbols-outlined text-[16px]" data-icon="check">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant">En attente de confirmation</span>
+</li>
+<!-- Étape 2 : Validé -->
+<li class="relative flex items-center gap-3">
+<div class="relative z-10 flex items-center justify-center w-6 h-6 rounded-full bg-primary-container text-on-primary shrink-0">
+<span class="material-symbols-outlined text-[16px]" data-icon="check">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant">Confirmée par la cantine</span>
+</li>
+<!-- Étape 3 : Validé -->
+<li class="relative flex items-center gap-3">
+<div class="relative z-10 flex items-center justify-center w-6 h-6 rounded-full bg-primary-container text-on-primary shrink-0">
+<span class="material-symbols-outlined text-[16px]" data-icon="check">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant">Recherche de livreur</span>
+</li>
+<!-- Étape 4 : Validé -->
+<li class="relative flex items-center gap-3">
+<div class="relative z-10 flex items-center justify-center w-6 h-6 rounded-full bg-primary-container text-on-primary shrink-0">
+<span class="material-symbols-outlined text-[16px]" data-icon="check">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant">Livreur assigné</span>
+</li>
+<!-- Étape 5 : Active en cours -->
+<li class="relative flex items-center gap-3">
+<div class="relative z-10 flex items-center justify-center w-6 h-6 rounded-full bg-primary-fixed border-2 border-primary-container text-primary-container shrink-0">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+</div>
+<span class="font-label-lg text-label-lg text-primary-container">En livraison</span>
+</li>
+<!-- Étape 6 : À venir -->
+<li class="relative flex items-center gap-3">
+<div class="relative z-10 flex items-center justify-center w-6 h-6 rounded-full bg-surface-container border border-outline-variant text-outline shrink-0">
+</div>
+<span class="font-body-md text-body-md text-outline">Livrée</span>
+</li>
+</ol>
+</section>
+<!-- 2. Code de livraison -->
+<section class="bg-primary-container text-on-primary rounded-xl p-4 shadow-sm">
+<div class="flex flex-col items-center text-center gap-1">
+<span class="font-label-lg text-label-lg text-on-primary">Code de livraison</span>
+<p class="font-body-sm text-body-sm text-primary-fixed">À communiquer au livreur lors de la remise</p>
+<div class="mt-2 px-6 py-2.5 rounded-lg bg-on-primary text-primary-container font-headline-xl text-headline-xl tracking-widest">
+          8 4 1 9
+        </div>
+</div>
+</section>
+<!-- 3. Résumé compact de la commande -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm space-y-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Résumé de la commande</h2>
+<!-- Plats commandés -->
+<div class="space-y-2.5">
+<div class="flex justify-between items-baseline gap-2">
+<span class="font-body-md text-body-md text-on-surface">1x Ndolé Crevettes</span>
+<span class="font-body-md text-body-md text-on-surface shrink-0">1 800 FCFA</span>
+</div>
+<div class="flex justify-between items-baseline gap-2">
+<span class="font-body-md text-body-md text-on-surface">1x Poulet DG</span>
+<span class="font-body-md text-body-md text-on-surface shrink-0">1 500 FCFA</span>
+</div>
+<div class="flex justify-between items-baseline gap-2 pt-2 border-t border-outline-variant">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Frais de livraison</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant shrink-0">300 FCFA</span>
+</div>
+<div class="flex justify-between items-baseline gap-2 pt-1">
+<span class="font-label-lg text-label-lg text-on-surface">Total</span>
+<span class="font-currency-display text-currency-display text-primary-container shrink-0">3 600 FCFA</span>
+</div>
+</div>
+<!-- Lieu & Paiement -->
+<div class="pt-3 border-t border-outline-variant space-y-3">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary-container text-[20px] shrink-0 mt-0.5" data-icon="location_on">location_on</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Lieu de livraison</span>
+<span class="font-body-md text-body-md text-on-surface">Faculté des Sciences • Amphi 700, Salle C12 (Près de l'entrée principale)</span>
+</div>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary-container text-[20px] shrink-0 mt-0.5" data-icon="payments">payments</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Paiement</span>
+<span class="font-body-md text-body-md text-on-surface">Espèces (Cash) à la livraison</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+</body></html>

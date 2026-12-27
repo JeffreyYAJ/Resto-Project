@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mes commandes — Restaurant U</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#fff8f5",
+            "surface-variant": "#e9e1dd",
+            "on-tertiary-fixed-variant": "#6e3900",
+            "on-surface-variant": "#404942",
+            "on-primary-fixed": "#002111",
+            "on-error": "#ffffff",
+            "inverse-primary": "#95d4ac",
+            "on-secondary-fixed": "#370e00",
+            "on-secondary": "#ffffff",
+            "secondary": "#a73a00",
+            "on-surface": "#1e1b19",
+            "on-error-container": "#93000a",
+            "tertiary-container": "#6e3900",
+            "primary-fixed": "#b0f1c7",
+            "error-container": "#ffdad6",
+            "outline-variant": "#c0c9c0",
+            "on-secondary-container": "#571a00",
+            "on-primary-container": "#84c39b",
+            "on-primary-fixed-variant": "#0f5132",
+            "surface-tint": "#2d6a48",
+            "surface-container-lowest": "#ffffff",
+            "error": "#ba1a1a",
+            "secondary-container": "#fd651e",
+            "outline": "#707971",
+            "tertiary": "#4d2600",
+            "secondary-fixed-dim": "#ffb599",
+            "on-tertiary-container": "#ff9e47",
+            "on-secondary-fixed-variant": "#7f2b00",
+            "inverse-surface": "#33302d",
+            "on-tertiary-fixed": "#2f1500",
+            "primary": "#003820",
+            "surface-container-low": "#faf2ee",
+            "on-primary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "surface-dim": "#e0d8d5",
+            "inverse-on-surface": "#f7efeb",
+            "surface-container": "#f4ece8",
+            "on-background": "#1e1b19",
+            "tertiary-fixed": "#ffdcc3",
+            "surface-container-high": "#eee7e3",
+            "secondary-fixed": "#ffdbce",
+            "surface-container-highest": "#e9e1dd",
+            "primary-container": "#0f5132",
+            "primary-fixed-dim": "#95d4ac",
+            "surface": "#fff8f5",
+            "surface-bright": "#fff8f5",
+            "tertiary-fixed-dim": "#ffb77d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "currency-display": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-xl": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "currency-display": ["18px", { "lineHeight": "22px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "600" }],
+            "headline-xl": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-lg": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen antialiased pb-24">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 w-full bg-surface-container-lowest shadow-sm">
+<div class="flex justify-between items-center w-full px-4 max-w-md mx-auto h-14">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[24px]" data-icon="restaurant">restaurant</span>
+<span class="font-headline-md text-headline-md font-extrabold tracking-tight text-primary">Restaurant U</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-2.5 py-1 rounded-full">Ngoa-Ekélé</span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="w-full max-w-md mx-auto px-4 pt-5 space-y-6">
+<!-- Page Title & Discreet Empty State Preview Toggle -->
+<div class="flex items-center justify-between gap-2">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Mes commandes</h1>
+<button class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container hover:bg-surface-container-high px-3 py-1.5 rounded-full transition-colors active:scale-95" id="toggle-empty-btn" onclick="toggleEmptyState()" type="button">
+        Aperçu : État vide
+      </button>
+</div>
+<!-- Orders List Container -->
+<div class="space-y-6" id="orders-view">
+<!-- Section: Commandes en cours -->
+<section aria-labelledby="active-orders-heading" class="space-y-3">
+<h2 class="font-label-md text-label-md text-on-surface-variant" id="active-orders-heading">Commandes en cours</h2>
+<a class="block bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm hover:bg-surface-container-low active:scale-[0.99] transition-all" href="#suivi-ru-4821">
+<div class="flex items-start justify-between gap-3">
+<div class="space-y-1.5">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-primary">#RU-4821</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">•</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Cantine Centrale</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Aujourd'hui, 12h15</p>
+</div>
+<span class="material-symbols-outlined text-primary text-[22px] shrink-0 mt-0.5" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="mt-3.5 pt-3 border-t border-surface-container-high flex items-center justify-between gap-2">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">
+              En attente de confirmation
+            </span>
+<span class="font-currency-display text-currency-display text-on-surface">3 600 FCFA</span>
+</div>
+</a>
+</section>
+<!-- Section: Commandes passées -->
+<section aria-labelledby="past-orders-heading" class="space-y-3">
+<h2 class="font-label-md text-label-md text-on-surface-variant" id="past-orders-heading">Commandes passées</h2>
+<div class="space-y-3">
+<!-- Past Order 1 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm">
+<div class="flex items-start justify-between gap-3">
+<div class="space-y-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Cantine Centrale</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">12 mai 2025</p>
+</div>
+<span class="font-currency-display text-currency-display text-on-surface">1 800 FCFA</span>
+</div>
+<div class="mt-3">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed-variant">
+                Livrée
+              </span>
+</div>
+</article>
+<!-- Past Order 2 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm">
+<div class="flex items-start justify-between gap-3">
+<div class="space-y-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Cantine Faculté des Sciences</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">08 mai 2025</p>
+</div>
+<span class="font-currency-display text-currency-display text-on-surface">1 200 FCFA</span>
+</div>
+<div class="mt-3">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed-variant">
+                Livrée
+              </span>
+</div>
+</article>
+<!-- Past Order 3 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm">
+<div class="flex items-start justify-between gap-3">
+<div class="space-y-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Cantine Ngoa-Ekélé</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">02 mai 2025</p>
+</div>
+<span class="font-currency-display text-currency-display text-on-surface">2 400 FCFA</span>
+</div>
+<div class="mt-3">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed-variant">
+                Livrée
+              </span>
+</div>
+</article>
+</div>
+</section>
+</div>
+<!-- Empty State Container (Hidden by default) -->
+<div class="hidden py-12 px-4 text-center bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm" id="empty-view">
+<div class="w-14 h-14 mx-auto mb-4 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-[28px]" data-icon="receipt_long">receipt_long</span>
+</div>
+<p class="font-headline-sm text-headline-sm text-on-surface mb-5">Aucune commande pour le moment</p>
+<a class="inline-flex items-center justify-center h-12 px-6 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg active:scale-95 transition-transform" href="#menu">
+        Découvrir les cantines
+      </a>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav aria-label="Navigation principale" class="fixed bottom-0 left-0 right-0 w-full z-50 bg-surface-container-lowest shadow-sm">
+<div class="flex justify-around items-center px-2 py-2 max-w-md mx-auto">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:bg-surface-container hover:text-on-surface rounded-xl active:scale-95 transition-transform duration-150" href="#menu">
+<span class="material-symbols-outlined text-[22px]" data-icon="restaurant_menu">restaurant_menu</span>
+<span class="font-label-sm text-label-sm mt-0.5">Menu</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:bg-surface-container hover:text-on-surface rounded-xl active:scale-95 transition-transform duration-150" href="#panier">
+<span class="material-symbols-outlined text-[22px]" data-icon="shopping_bag">shopping_bag</span>
+<span class="font-label-sm text-label-sm mt-0.5">Panier</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-3 py-1.5 active:scale-95 transition-transform duration-150" href="#commandes">
+<span class="material-symbols-outlined text-[22px]" data-icon="receipt_long">receipt_long</span>
+<span class="font-label-sm text-label-sm mt-0.5">Commandes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:bg-surface-container hover:text-on-surface rounded-xl active:scale-95 transition-transform duration-150" href="#profil">
+<span class="material-symbols-outlined text-[22px]" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm mt-0.5">Profil</span>
+</a>
+</div>
+</nav>
+<script>
+    function toggleEmptyState() {
+      const ordersView = document.getElementById('orders-view');
+      const emptyView = document.getElementById('empty-view');
+      const btn = document.getElementById('toggle-empty-btn');
+
+      const isShowingEmpty = !emptyView.classList.contains('hidden');
+      if (isShowingEmpty) {
+        emptyView.classList.add('hidden');
+        ordersView.classList.remove('hidden');
+        btn.textContent = 'Aperçu : État vide';
+      } else {
+        ordersView.classList.add('hidden');
+        emptyView.classList.remove('hidden');
+        btn.textContent = 'Aperçu : Commandes';
+      }
+    }
+  </script>
+</body></html>

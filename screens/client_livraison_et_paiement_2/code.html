@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Livraison et paiement — Restaurant U</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container": "#f4ece8",
+            "primary-fixed-dim": "#95d4ac",
+            "inverse-primary": "#95d4ac",
+            "inverse-surface": "#33302d",
+            "inverse-on-surface": "#f7efeb",
+            "on-primary": "#ffffff",
+            "primary-fixed": "#b0f1c7",
+            "background": "#fff8f5",
+            "secondary": "#a73a00",
+            "surface-variant": "#e9e1dd",
+            "surface-bright": "#fff8f5",
+            "on-secondary-container": "#571a00",
+            "on-tertiary-fixed-variant": "#6e3900",
+            "primary": "#003820",
+            "on-background": "#1e1b19",
+            "on-primary-fixed": "#002111",
+            "surface-container-highest": "#e9e1dd",
+            "on-error-container": "#93000a",
+            "surface": "#fff8f5",
+            "on-primary-container": "#84c39b",
+            "secondary-container": "#fd651e",
+            "surface-container-low": "#faf2ee",
+            "surface-dim": "#e0d8d5",
+            "tertiary-fixed-dim": "#ffb77d",
+            "secondary-fixed": "#ffdbce",
+            "surface-tint": "#2d6a48",
+            "on-surface-variant": "#404942",
+            "outline": "#707971",
+            "tertiary-fixed": "#ffdcc3",
+            "error-container": "#ffdad6",
+            "on-error": "#ffffff",
+            "tertiary-container": "#6e3900",
+            "on-secondary": "#ffffff",
+            "on-tertiary-container": "#ff9e47",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed-variant": "#0f5132",
+            "surface-container-high": "#eee7e3",
+            "on-secondary-fixed-variant": "#7f2b00",
+            "on-secondary-fixed": "#370e00",
+            "tertiary": "#4d2600",
+            "primary-container": "#0f5132",
+            "on-surface": "#1e1b19",
+            "error": "#ba1a1a",
+            "secondary-fixed-dim": "#ffb599",
+            "outline-variant": "#c0c9c0",
+            "on-tertiary-fixed": "#2f1500",
+            "on-tertiary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "currency-display": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-xl": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "currency-display": ["18px", { "lineHeight": "22px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "headline-xl": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "headline-lg": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="max-w-md mx-auto min-h-screen flex flex-col bg-background relative">
+<header class="sticky top-0 z-40 bg-surface-container-lowest shadow-sm">
+<div class="flex items-center gap-3 px-4 h-14">
+<button aria-label="Retour" class="w-10 h-10 -ml-2 flex items-center justify-center rounded-full text-primary hover:bg-surface-container active:scale-95 transition-transform duration-150" onclick="history.back()" type="button">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight">Livraison et paiement</h1>
+</div>
+</header>
+<main class="flex-1 px-4 pt-4 pb-28 space-y-4">
+<section aria-labelledby="section-delivery-title" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm">
+<div class="flex items-center gap-2.5 mb-4">
+<div class="w-8 h-8 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]" data-icon="location_on">location_on</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface" id="section-delivery-title">Lieu de livraison</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Campus Ngoa-Ekélé • Université de Yaoundé I</p>
+</div>
+</div>
+<form class="space-y-3.5" id="checkout-form" novalidate="">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="faculty">
+              Faculté <span class="text-secondary">*</span>
+</label>
+<div class="relative">
+<select class="w-full h-[50px] pl-3.5 pr-10 bg-surface-container-lowest border-[1.5px] border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 appearance-none" id="faculty" name="faculty" required="">
+<option disabled="" selected="" value="">Sélectionner une faculté</option>
+<option value="FS">Faculté des Sciences (FS)</option>
+<option value="FALSH">Faculté des Arts, Lettres et Sciences Humaines (FALSH)</option>
+<option value="FSE">Faculté des Sciences de l'Éducation (FSE)</option>
+<option value="ENS">École Normale Supérieure (ENS)</option>
+<option value="ENSPY">École Nationale Supérieure Polytechnique (ENSPY)</option>
+<option value="FMSB">Faculté de Médecine et des Sciences Biomédicales (FMSB)</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="building">
+                Bâtiment <span class="text-secondary">*</span>
+</label>
+<input class="w-full h-[50px] px-3.5 bg-surface-container-lowest border-[1.5px] border-outline-variant rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15" id="building" name="building" placeholder="ex: Amphi 700" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="room">
+                Salle <span class="text-secondary">*</span>
+</label>
+<input class="w-full h-[50px] px-3.5 bg-surface-container-lowest border-[1.5px] border-outline-variant rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15" id="room" name="room" placeholder="ex: Salle C12" required="" type="text"/>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="landmark">
+              Repère <span class="text-secondary">*</span>
+</label>
+<input class="w-full h-[50px] px-3.5 bg-surface-container-lowest border-[1.5px] border-outline-variant rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15" id="landmark" name="landmark" placeholder="ex: Près de l'entrée principale" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="notes">
+              Indications complémentaires <span class="font-body-sm text-body-sm text-on-surface-variant font-normal">(optionnel)</span>
+</label>
+<input class="w-full h-[50px] px-3.5 bg-surface-container-lowest border-[1.5px] border-outline-variant rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15" id="notes" name="notes" placeholder="ex: Appeler en arrivant" type="text"/>
+</div>
+</form>
+</section>
+<section aria-labelledby="section-summary-title" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm">
+<div class="flex items-center gap-2.5 mb-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]" data-icon="receipt_long">receipt_long</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface" id="section-summary-title">Récapitulatif compact</h2>
+</div>
+<div class="space-y-2.5">
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface-variant">Sous-total</span>
+<span class="font-label-lg text-label-lg text-on-surface">3 300 FCFA</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface-variant">Frais de livraison</span>
+<span class="font-label-lg text-label-lg text-on-surface">300 FCFA</span>
+</div>
+<div class="pt-2.5 border-t border-outline-variant flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-on-surface">Total</span>
+<span class="font-currency-display text-currency-display text-primary">3 600 FCFA</span>
+</div>
+</div>
+</section>
+<section aria-labelledby="section-payment-title" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm">
+<div class="flex items-center gap-2.5 mb-3">
+<div class="w-8 h-8 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]" data-icon="payments">payments</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface" id="section-payment-title">Paiement</h2>
+</div>
+<label class="flex items-center gap-3 p-3.5 rounded-xl border-2 border-primary bg-surface-container-low cursor-pointer">
+<input checked="" class="w-5 h-5 text-primary border-outline focus:ring-primary" name="payment_method" type="radio" value="cash"/>
+<div class="flex-1">
+<span class="block font-label-lg text-label-lg text-on-surface">Paiement en espèces (Cash) à la livraison</span>
+<span class="block font-body-sm text-body-sm text-on-surface-variant mt-0.5">Préparez le montant exact si possible : 3 600 FCFA</span>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</label>
+</section>
+<div class="hidden bg-error-container text-on-error-container rounded-xl p-3.5 flex items-center gap-2.5" id="form-error" role="alert">
+<span class="material-symbols-outlined text-[20px]" data-icon="error">error</span>
+<p class="font-body-sm text-body-sm font-medium">Veuillez remplir tous les champs obligatoires (*) du lieu de livraison.</p>
+</div>
+</main>
+<footer class="fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto bg-surface-container-lowest px-4 py-3 shadow-[0_-4px_16px_rgba(28,25,23,0.08)]">
+<button class="w-full h-[52px] bg-secondary-container text-on-secondary rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-[0_4px_0_#a73a00] active:translate-y-0.5 active:shadow-[0_2px_0_#a73a00] transition-all duration-150" id="confirm-btn" type="button">
+<span>Confirmer la commande</span>
+<span class="material-symbols-outlined text-[20px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</footer>
+</div>
+<script>
+    const confirmBtn = document.getElementById('confirm-btn');
+    const form = document.getElementById('checkout-form');
+    const formError = document.getElementById('form-error');
+
+    confirmBtn.addEventListener('click', () => {
+      const faculty = document.getElementById('faculty');
+      const building = document.getElementById('building');
+      const room = document.getElementById('room');
+      const landmark = document.getElementById('landmark');
+
+      const requiredFields = [faculty, building, room, landmark];
+      let isValid = true;
+
+      requiredFields.forEach(field => {
+        if (!field.value.trim()) {
+          isValid = false;
+          field.classList.add('border-error');
+          field.classList.remove('border-outline-variant');
+        } else {
+          field.classList.remove('border-error');
+          field.classList.add('border-outline-variant');
+        }
+      });
+
+      if (!isValid) {
+        formError.classList.remove('hidden');
+        formError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      formError.classList.add('hidden');
+      confirmBtn.disabled = true;
+      confirmBtn.classList.remove('bg-secondary-container', 'shadow-[0_4px_0_#a73a00]');
+      confirmBtn.classList.add('bg-primary-container', 'shadow-[0_4px_0_#002111]');
+      confirmBtn.innerHTML = `
+        <span class="material-symbols-outlined text-[20px]" data-icon="check_circle">check_circle</span>
+        <span>Commande confirmée !</span>
+      `;
+    });
+  </script>
+</body></html>
