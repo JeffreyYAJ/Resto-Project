@@ -47,3 +47,23 @@ Option par défaut recommandée : bannière simple en français, explicite et sa
 Question : faut-il prévoir le Push Web uniquement ou ajouter un centre d’alertes in-app dès le début ?
 
 Option par défaut recommandée : prévoir le centre d’alertes in-app à partir de la phase 1 et le Push Web à la phase 5.
+
+## 9. Identifiant de connexion client
+
+Décision de cadrage confirmée : la connexion client reste **identifiant généré `3A17` + mot de passe**. Le numéro WhatsApp reste une coordonnée de contact unique, pas un identifiant de connexion. L’email synthétique est utilisé uniquement en interne pour Supabase Auth.
+
+## 10. Comptes opérationnels
+
+Décision de cadrage confirmée : les comptes opérationnels utiliseront le numéro de téléphone comme identifiant de connexion. La création applicative de ces comptes est reportée; aucun mécanisme de mot de passe temporaire ne sera implémenté avant validation de sa remise et de son renouvellement.
+
+## 11. Premier administrateur principal
+
+Décision de cadrage confirmée : provisionner le premier administrateur par une commande d’administration lancée depuis une machine de confiance, avec la clé Supabase uniquement dans l’environnement d’exécution. La commande et son parcours de remise d’accès restent à implémenter et à tester avant ouverture de la gestion des comptes.
+
+## 12. Paramètres de sécurité à valider
+
+- Option proposée : limiter la création de comptes clients à 5 tentatives par identifiant de requête et par fenêtre de 15 minutes; la limite et la fenêtre sont réglables dans `settings`.
+- Option proposée : déclencher une alerte lorsque 80 % des identifiants clients disponibles sont utilisés.
+- La vérification du numéro WhatsApp et la récupération de mot de passe sont reportées à la phase 8; la création de compte de phase 1 ne prouve donc pas la propriété du numéro.
+
+Ces valeurs sont des paramètres initiaux proposés, non des règles métier définitivement validées.

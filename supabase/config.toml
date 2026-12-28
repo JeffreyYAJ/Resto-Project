@@ -1,0 +1,4 @@
+project_id = "restaurant-u"
+
+[functions.create-customer]
+verify_jwt = false
