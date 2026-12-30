@@ -47,3 +47,15 @@ Option par défaut recommandée : bannière simple en français, explicite et sa
 Question : faut-il prévoir le Push Web uniquement ou ajouter un centre d’alertes in-app dès le début ?
 
 Option par défaut recommandée : prévoir le centre d’alertes in-app à partir de la phase 1 et le Push Web à la phase 5.
+
+## 9. Initialisation du premier administrateur principal
+
+Question : comment créer de manière sûre le premier compte administrateur puisque les comptes opérationnels ne doivent pas avoir d’inscription publique ?
+
+Option par défaut recommandée : initialisation unique via un script d’administration Supabase utilisant les variables serveur, puis désactivation du mécanisme après création. Aucun secret de bootstrap ne doit être livré au navigateur.
+
+## 10. Colonnes de mot de passe du modèle
+
+Question : faut-il conserver `password_hash` dans les tables métier alors que Supabase Auth gère déjà les mots de passe ?
+
+Option par défaut recommandée : conserver temporairement la colonne pour compatibilité du schéma initial, mais ne plus l’alimenter et laisser Supabase Auth être la seule source d’authentification.

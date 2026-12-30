@@ -117,44 +117,73 @@ Une fois le parcours client stabilisé, concevoir ces écrans un par un. Avant c
 
 > Crée l’écran mobile de détail d’une commande reçue par un restaurant dans Restaurant U. Affiche l’identifiant, les articles avec leurs quantités, le total si disponible, le mode de paiement et les informations de livraison nécessaires à la préparation. Mets en évidence le statut actuel. Propose les actions « Confirmer » et « Refuser », avec une confirmation simple avant le refus. N’ajoute pas de modification de commande, de minuterie, de délai de livraison ou d’action non spécifiée.
 
-### 11. Livreur — propositions de livraison
+## Interface livreur — prompts détaillés
 
-**Contenu attendu :** propositions reçues par le livreur et action d’acceptation. Ne montrer que les propositions qui lui sont effectivement destinées.
+Réutiliser exactement les couleurs, la typographie, les espacements, les formes et les composants des écrans livreur déjà validés. Générer une seule page à la fois, en format mobile, avec une largeur principale de 360 px. Ne montrer que les données réellement disponibles et n’ajouter ni carte, ni itinéraire GPS, ni gain estimé, ni durée d’arrivée.
 
-**Prompt Stitch :**
+### 11A. Accueil livreur — propositions
 
-> Crée l’écran mobile du livreur « Propositions de livraison » dans Restaurant U. Affiche une liste simple des propositions qui lui sont destinées, avec les informations réellement disponibles pour décider et un bouton « Accepter » par proposition. Prévois un état vide indiquant qu’il n’y a pas de proposition pour le moment. N’affiche ni carte, ni distance, ni gain, ni délai s’ils ne sont pas fournis par le système. N’ajoute pas de bouton pour accepter plusieurs livraisons à la fois.
-
-### 12. Livreur — livraison en cours
-
-**Contenu attendu :** commande attribuée, informations nécessaires pour effectuer la livraison et étape de validation du code fourni par le client.
+**Contenu attendu :** état de disponibilité du livreur, liste des propositions reçues et état vide. C’est la première page après connexion.
 
 **Prompt Stitch :**
 
-> Crée l’écran mobile du livreur pour une livraison qui lui est déjà attribuée dans Restaurant U. Affiche les informations utiles de la commande et le lieu de livraison, puis l’état actuel. Prévois une action pour signaler un problème et une zone pour saisir le code communiqué par le client afin de confirmer la remise. Le bouton de confirmation ne doit pas laisser croire que la livraison est terminée avant validation du code. N’ajoute ni suivi GPS, ni itinéraire, ni estimation d’arrivée.
+> Crée l’écran mobile principal du livreur dans Restaurant U. Affiche en haut un titre court « Livraisons » et un interrupteur clairement nommé « Disponible » ou « Indisponible ». Sous l’interrupteur, affiche une section compacte « Nouvelles propositions ». Lorsque plusieurs propositions existent, affiche une carte par proposition avec le nom du restaurant, le lieu de livraison, le nombre d’articles et un bouton « Voir ». Si aucune proposition n’est disponible, affiche uniquement un état vide simple : « Aucune proposition pour le moment ». Ajoute une barre de navigation basse avec quatre entrées : « Propositions », « Ma livraison », « Historique » et « Compte ». N’ajoute ni carte, ni gains, ni distance, ni délai estimé. Interface en français, mobile-first, contrastée et facile à utiliser d’une main.
 
-### 13. Admin principal — comptes
+### 11B. Détail d’une proposition
 
-**Contenu attendu :** liste filtrable simplement des restaurants, sous-administrateurs et livreurs ; accès à la création d’un compte et état actif/désactivé.
-
-**Prompt Stitch :**
-
-> Crée l’écran mobile de l’administrateur principal « Comptes » pour Restaurant U. Affiche une liste sobre des restaurants, sous-administrateurs et livreurs, avec leur nom, leur rôle et leur état actif ou désactivé si ces données sont disponibles. Permets de rechercher un compte et d’ouvrir sa fiche. Ajoute une seule action principale « Créer un compte ». N’inclus pas les clients, les statistiques financières, les opérations de paiement ni des actions en lot.
-
-### 14. Admin principal — création d’un compte opérationnel
-
-**Contenu attendu :** création par l’admin d’un restaurant, d’un sous-administrateur ou d’un livreur ; pas d’inscription publique.
+**Contenu attendu :** informations nécessaires pour accepter une livraison et les deux actions accepter/refuser. Refuser doit rester secondaire et explicite.
 
 **Prompt Stitch :**
 
-> Crée un formulaire mobile de l’administrateur principal pour créer un compte opérationnel dans Restaurant U. L’administrateur choisit un seul type de compte parmi restaurant, sous-administrateur de restaurant ou livreur ; le formulaire n’affiche ensuite que les champs nécessaires à ce type de compte. Pour un sous-administrateur, permettre de choisir son restaurant. Bouton principal « Créer le compte ». N’ajoute pas d’inscription publique, de champs personnels non requis ou de fonctionnalités de paiement.
+> Crée l’écran mobile « Détail de proposition » pour le livreur dans Restaurant U. Affiche un titre compact, puis les informations essentielles : restaurant de retrait, emplacement de livraison sur le campus, nombre d’articles et mode de paiement si il est disponible. Place les boutons « Accepter la livraison » comme action principale et « Refuser » comme action secondaire. Si une confirmation est nécessaire pour refuser, utilise une simple fenêtre de confirmation. N’affiche ni carte, ni heure d’arrivée, ni gain calculé, ni informations personnelles inutiles. Conserve la même identité visuelle que les écrans précédents.
 
-### À concevoir dans un lot ultérieur
+### 11C. Livraison active
 
-- Gestion du menu quotidien et des disponibilités par le restaurant.
-- Proposition de modification d’une commande et réponse du client.
-- Paramètres et mode maintenance de l’administrateur principal.
-- Notifications, paiements mobiles, remboursements et rapports financiers.
+**Contenu attendu :** commande attribuée, étape actuelle, lieu de retrait, lieu de livraison, montant cash à encaisser et signalement d’un problème.
+
+**Prompt Stitch :**
+
+> Crée l’écran mobile « Ma livraison » pour un livreur dans Restaurant U. Affiche clairement le statut réel de la livraison en haut. Présente seulement les informations nécessaires : restaurant de retrait, lieu de livraison, résumé compact des articles ou leur nombre, mode de paiement et montant cash à encaisser uniquement si le paiement est en espèces. Ajoute une action secondaire « Signaler un problème ». Ne mets aucune carte, aucun itinéraire, aucune heure d’arrivée inventée et aucune action permettant de confirmer la remise avant la saisie du code. Barre de navigation basse avec les mêmes quatre entrées que l’écran précédent.
+
+### 11D. Saisie du code de livraison
+
+**Contenu attendu :** saisie du code communiqué par le client, nombre de tentatives si disponible et confirmation de remise uniquement après validation.
+
+**Prompt Stitch :**
+
+> Crée l’écran mobile de validation de remise pour le livreur dans Restaurant U. Affiche un titre court « Code de livraison », une consigne simple demandant au client de communiquer son code, un champ unique pour saisir les chiffres du code et un bouton principal « Valider ». Si le nombre de tentatives restantes est fourni par le système, affiche-le discrètement. Prévois un état d’erreur court et compréhensible lorsqu’un code est incorrect, sans révéler de détail technique. N’ajoute ni affichage du code attendu, ni confirmation automatique, ni champ inutile.
+
+### 11E. Confirmation de remise
+
+**Contenu attendu :** confirmation que la livraison est terminée après validation réussie du code, puis retour vers les propositions.
+
+**Prompt Stitch :**
+
+> Crée l’écran mobile de confirmation après la remise d’une livraison dans Restaurant U. Affiche uniquement un message clair « Livraison terminée », l’identifiant de la commande s’il est disponible et un bouton principal « Voir les propositions ». Ne montre ni confettis, ni animation décorative, ni montant gagné, ni informations non confirmées. Le style doit rester sobre, compact et cohérent avec les écrans précédents.
+
+### 11F. Signalement d’un problème
+
+**Contenu attendu :** sélection simple du motif du problème, champ facultatif pour une précision courte et confirmation avant la libération de la livraison.
+
+**Prompt Stitch :**
+
+> Crée une bottom sheet mobile pour « Signaler un problème » dans l’application livreur Restaurant U. Propose une liste courte de motifs uniquement si elle est fournie par le système ; sinon affiche un champ texte simple « Que s’est-il passé ? ». Ajoute un bouton secondaire « Annuler » et un bouton principal « Envoyer le problème ». Avant de libérer définitivement la livraison, demander une confirmation simple avec les actions « Retour » et « Confirmer ». Ne demande ni photo, ni appel, ni position GPS.
+
+### 11G. Historique des livraisons
+
+**Contenu attendu :** liste simple des livraisons passées avec le restaurant, la date, le statut et le résumé disponible.
+
+**Prompt Stitch :**
+
+> Crée l’écran mobile « Historique » pour le livreur dans Restaurant U. Affiche une liste verticale compacte des livraisons terminées ou annulées, chacune avec la date si elle est disponible, le nom du restaurant, un statut clair et un identifiant court. Aucun graphique ni tableau de bord ne doit apparaître. Prévois un état vide si aucune livraison n’existe. L’élément doit seulement ouvrir le détail si ce détail existe déjà. Ajoute la barre de navigation basse habituelle.
+
+### 11H. Compte du livreur
+
+**Contenu attendu :** identité courte, état du compte, informations utiles et déconnexion. Pas de gestion financière dans le MVP.
+
+**Prompt Stitch :**
+
+> Crée l’écran mobile « Compte » pour le livreur dans Restaurant U. Affiche uniquement le nom, le statut du compte ou de disponibilité si il est disponible, une action vers l’aide ou le support et un bouton « Se déconnecter ». N’ajoute aucune modification de profil, aucun solde financier, aucun reversement, aucune statistique et aucune promotion. Mets les actions secondaires en dessous d’une présentation courte et sobre. Ajoute la barre de navigation basse habituelle.
 
 ## Ordre conseillé dans Stitch
 
@@ -165,3 +194,16 @@ Une fois le parcours client stabilisé, concevoir ces écrans un par un. Avant c
 5. Après validation du parcours client, générer les pages restaurant et livreur nécessaires au MVP.
 6. Générer ensuite les deux pages de gestion de comptes pour l’admin principal.
 7. Vérifier la cohérence visuelle et retirer tout élément ajouté qui ne figure pas dans le périmètre.
+
+## Ordre recommandé pour produire les écrans livreur
+
+1. Accueil — propositions.
+2. Détail d’une proposition.
+3. Livraison active.
+4. Saisie du code de livraison.
+5. Confirmation de remise.
+6. Signalement d’un problème.
+7. Historique des livraisons.
+8. Compte du livreur.
+
+Commencer uniquement par **Accueil — propositions**. Valider cette page, puis poursuivre une page à la fois afin de préserver une navigation et une identité visuelle constantes.
