@@ -124,3 +124,27 @@ La phase 0 doit produire :
 ## 10. Conclusion
 
 La base doit être conçue comme un système transactionnel et auditable, avec l’intégrité des règles métier portée par la base de données. Le front n’est qu’une couche d’interaction, pas un lieu de validation métier.
+
+## 11. Backend de la Phase 1
+
+Le backend reste sur Supabase; aucun serveur Express séparé n’est ajouté.
+
+- Les pages SvelteKit utilisent `@supabase/supabase-js` avec la clé publique uniquement.
+- Les opérations privilégiées passent par des Supabase Edge Functions; la clé `service_role` n’est jamais fournie au navigateur.
+- PostgreSQL reste l’autorité pour l’unicité des identifiants, les réservations concurrentes, les limites de débit et les règles d’accès.
+- RLS est activé avec refus par défaut. Une table ne reçoit une policy qu’au moment où son parcours fonctionnel est implémenté et testé.
+- La création client est orchestrée par `create-customer`: contrôle d’entrée, limite de débit, réservation atomique d’un identifiant, création dans Supabase Auth puis écriture du profil. En cas d’échec, l’opération compense les créations déjà réalisées.
+- Le client se connecte avec son identifiant `3A17`; un email synthétique interne est dérivé de cet identifiant pour Supabase Auth. Le numéro WhatsApp reste une coordonnée unique.
+- La création des comptes opérationnels est reportée en attendant la définition de la remise et du renouvellement du mot de passe temporaire. Le premier administrateur sera provisionné par une commande de confiance, à implémenter séparément.
+
+Les fonctions SQL `reserve_customer_identifier`, `release_customer_identifier` et `consume_auth_rate_limit` ne sont exécutables que par `service_role`. Leurs valeurs initiales de limitation (5 tentatives / 15 minutes) et d’alerte de saturation (80 %) sont configurables dans `settings` et restent à valider.
+
+## 12. Contrat API initial
+
+| Opération | Canal | Autorisation | Résultat |
+| --- | --- | --- | --- |
+| Créer un compte client | Edge Function `create-customer` | Public, limité en débit | Profil client et identifiant `3A17` |
+| Connexion client | Supabase Auth `signInWithPassword` via email synthétique | Identifiant + mot de passe | Session Auth |
+| Créer un restaurant / sous-admin / livreur | Reporté | Administrateur principal uniquement après bootstrap | Aucun endpoint livré à cette étape |
+
+Les fonctions d’écriture sensibles devront aussi journaliser l’acteur et la cible dans `audit_log`. Les listes et lectures métier restent fermées jusqu’à l’ajout de policies RLS dédiées; elles ne doivent pas être exposées par une clé serveur au navigateur.
