@@ -12,6 +12,19 @@ La phase 0 a été démarrée avec :
 - liste des questions ouvertes,
 - structure initiale du dépôt.
 
+## Phase 1 — démarrée
+
+Implémentations ajoutées :
+- authentification client par identifiant synthétique avec Supabase Auth,
+- inscription client via Edge Function,
+- création des restaurants, sous-administrateurs et livreurs via Edge Function réservée à l’administrateur,
+- activation de RLS sur les tables applicatives,
+- écrans mobiles pour la liste et la création des comptes,
+- journaux d’activité pour les créations de comptes,
+- test SQL pgTAP de base pour les comptes et RLS.
+
+La Phase 1 reste à valider après application des migrations sur une base locale ou de test.
+
 ## Références
 
 - [docs/cahier-des-charges.md](docs/cahier-des-charges.md)
